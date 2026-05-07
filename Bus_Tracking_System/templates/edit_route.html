@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Routes</title>
+
+    <style>
+        body{
+            font-family: Arial;
+             background-image: url("{{ url_for('static', filename='bg.jpg') }}");
+            background-size:cover;
+             min-height: 100vh;
+            background-repeat: no-repeat;
+            background-position: center;
+            
+        }
+        
+
+        h2{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        .container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+            gap:20px;
+            padding:20px;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .card label{
+            font-weight:bold;
+        }
+
+        .card input{
+            width:100%;
+            padding:8px;
+            margin:6px 0 12px;
+            border-radius:6px;
+            border:1px solid #ccc;
+        }
+
+        .card button{
+            width:100%;
+            padding:10px;
+            background:#4f6ef7;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .card button:hover{
+            background:#3b55d6;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Edit Routes</h2>
+
+<div class="container">
+
+{% for route in routes %}
+
+<form action="/update-route" method="POST" class="card">
+
+<input type="hidden" name="route_id" value="{{ route.route_id }}">
+
+<label>Route Name</label>
+<input name="route_name" value="{{ route.route_name }}" required>
+
+<label>Bus Number</label>
+<input name="bus_number" value="{{ route.bus_number }}" required>
+
+<button type="submit">Update Route</button>
+
+</form>
+
+{% endfor %}
+
+
+</div>
+
+</body>
+</html>

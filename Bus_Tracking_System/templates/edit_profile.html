@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Update profile</title>
+    <link rel="stylesheet" href="../static/bts.css">
+</head>
+<body>
+    <div class="login-container" > 
+    <form method="POST" action="{{ url_for('update_profile') }}">
+<b>Name:</b> <input type="text" name="name"><br>
+<b>Department:</b> <input type="text" name="dept"><br>
+<b>Year:</b> <input type="text" name="year"><br>
+
+<button type="submit">Update</button>
+</form>
+    </div>
+</body>
+</html>

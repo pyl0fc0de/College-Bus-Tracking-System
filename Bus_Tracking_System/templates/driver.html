@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Driver Dashboard</title>
+  <link rel="stylesheet" href="../static/dashboard.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="profile"></div>
+  <div>
+    <div>Name: {{ name }}</div>
+    <div>Bus: {{ bus_number }}</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Trip Control</h3>
+    <div class="button-row">
+      <button onclick="sendLocation()" class="btn secondary">Send Live Location</button>
+      <a href="/logout"><button class="btn">Log-out</button></a>
+    </div>
+  </div>
+
+  <div class="card">
+  <h3>Student Notifications</h3>
+
+  {% if messages %}
+    {% for msg in messages %}
+        <div>
+            <b>{{ msg.name }}</b> :
+            {{ msg.message_text }}
+            <br>
+            <small>{{ msg.time_sent }}</small>
+            <hr>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No messages yet</p>
+{% endif %}
+
+</div>
+
+</div>
+<script>
+function sendLocation(){
+navigator.geolocation.getCurrentPosition(function(pos){
+
+fetch('/update_location',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({
+lat:pos.coords.latitude,
+lng:pos.coords.longitude
+})
+});
+});
+}
+</script>
+
+</body>
+</html>

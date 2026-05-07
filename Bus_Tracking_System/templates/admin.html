@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="../static/dashboard.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="profile"></div>
+  <div>
+    <div>Admin Panel</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Bus Traking System Management</h3>
+    <div class="button-row">
+      <a href="/add-route"><button class="btn">Add Route</button></a>
+      <a href="/edit-routes"><button class="btn">Edit Route</button></a>
+
+      <a href="/add-student"><button class="btn">Add Student</button></a>
+      <a href="/edit-students"><button class="btn">Edit Students</button></a>
+
+      <a href="/add-driver"><button class="btn">Add Driver</button></a>
+      <a href="/edit-drivers"><button class="btn">Edit Drivers</button></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tracking</h3>
+    <button onclick="showBuses()" class="btn warn">Track All Buses</button>
+    <a href="{{ url_for('logout') }}"><button class="btn">Log-out</button></a>
+  </div>
+
+</div>
+
+
+<br><br>
+
+<iframe
+    id="busFrame"
+    style="width:100%;height:520px;border:none;display:none;">
+</iframe>
+<script>
+
+function showBuses(){
+    document.getElementById("busFrame").style.display = "block";
+    document.getElementById("busFrame").src = "/track_all_buses";
+}
+
+</script>
+</body>
+</html>

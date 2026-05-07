@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Track Bus</title>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBg45N59GdmoGvSAoMYuEQqhz7loqFu3Ew"></script>
+
+</head>
+
+<body
+data-lat="{{ bus['latitude'] }}"
+data-lng="{{ bus['longitude'] }}"
+onload="initMap()"
+>
+
+<h2 style="text-align:center;">Live Bus Location</h2>
+
+<div id="map" style="height:500px;width:100%;"></div>
+
+<script>
+
+function initMap() {
+
+    /* Read values safely from HTML */
+    var busLat = parseFloat(document.body.dataset.lat);
+    var busLng = parseFloat(document.body.dataset.lng);
+
+    var busLocation = {
+        lat: busLat,
+        lng: busLng
+    };
+
+    var map = new google.maps.Map(
+        document.getElementById("map"),
+        {
+            zoom: 14,
+            center: busLocation
+        }
+    );
+
+    new google.maps.Marker({
+        position: busLocation,
+        map: map,
+        title: "College Bus"
+    });
+}
+
+</script>
+
+</body>
+</html>

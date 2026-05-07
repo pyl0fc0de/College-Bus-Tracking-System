@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Drivers</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-image: url("{{ url_for('static', filename='bg.jpg') }}");
+            background-size:cover;
+             min-height: 100vh;
+            background-repeat: no-repeat;
+            background-position: center;
+}
+
+h2{
+    text-align:center;
+    margin-top:20px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card label{
+    font-weight:bold;
+}
+
+.card input{
+    width:100%;
+    padding:8px;
+    margin:6px 0 12px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.card button{
+    width:100%;
+    padding:10px;
+    background:#4f6ef7;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#3d58d6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Edit Drivers</h2>
+
+<div class="container">
+
+{% for driver in drivers %}
+
+<form action="/update-driver" method="POST" class="card">
+
+    <!-- Hidden ID -->
+    <input type="hidden"
+           name="driver_id"
+           value="{{ driver.driver_id }}">
+
+    <label>Name</label>
+    <input type="text"
+           name="name"
+           value="{{ driver.name }}"
+           required>
+
+    <label>Bus Number</label>
+    <input type="text"
+           name="bus_number"
+           value="{{ driver.bus_number }}"
+           required>
+
+    <button type="submit">Update</button>
+
+</form>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
